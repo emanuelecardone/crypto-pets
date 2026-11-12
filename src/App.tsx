@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import Settings from "./pages/Settings";
 import SettingsIcon from "@mui/icons-material/Settings";
+import { Analytics } from "@vercel/analytics/react";
 declare module "@mui/material/styles" {
   interface Palette {
     tertiary: Palette["primary"];
@@ -204,6 +205,7 @@ export default function App() {
           sx={{ fontSize: { xs: "25px", md: "40px" }, color: "secondary.main" }}
         />
       </Link>
+      <Analytics />
     </ThemeProvider>
   );
 }
