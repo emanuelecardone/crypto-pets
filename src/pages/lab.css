@@ -5,8 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 150px 40px;
-  width: 100%;
+  padding: 132px 40px 48px;
 }
 .lab-container {
   width: 100%;
@@ -17,4 +16,21 @@
   gap: 20px;
   justify-content: center;
   align-items: flex-start;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+}
+
+@media (max-width: 900px) {
+  .lab {
+    height: 100dvh;
+    padding: 112px 10px calc(24px + env(safe-area-inset-bottom));
+  }
+  .lab-container {
+    height: calc(100dvh - 144px);
+    max-height: calc(100dvh - 144px);
+    border-radius: 16px;
+    padding: 12px;
+  }
 }

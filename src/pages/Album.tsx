@@ -174,8 +174,11 @@ const Album = () => {
           transform: { xs: "auto", md: "translateY(50%)" },
           width: { xs: "calc(100% - 30px)", md: "25%" },
           zIndex: 120000,
-          backgroundColor: "white",
-          color: "black",
+          backgroundColor: "background.paper",
+          color: "text.primary",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.38)",
           display:
             !interactiveTutorialFinished && currentInteractiveTutorial == 6
               ? "block"

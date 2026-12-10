@@ -4,6 +4,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
   padding: 40px;
   position: relative;
+}
+
+@media (max-width: 900px) {
+  .home {
+    height: 100dvh;
+    gap: 8px;
+    padding: 76px 10px calc(82px + env(safe-area-inset-bottom));
+  }
 }

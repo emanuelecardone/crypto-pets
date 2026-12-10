@@ -4,37 +4,37 @@ import { alienPetSpecies } from "./alienPets";
 export const alienEggs: Eggs = {
   common: {
     rarity: "common",
-    price: 25,
+    price: 40,
     pets: alienPetSpecies.common,
   },
   uncommon: {
     rarity: "uncommon",
-    price: 50,
+    price: 160,
     pets: alienPetSpecies.uncommon,
   },
   rare: {
     rarity: "rare",
-    price: 100,
+    price: 640,
     pets: alienPetSpecies.rare,
   },
   epic: {
     rarity: "epic",
-    price: 250,
+    price: 2560,
     pets: alienPetSpecies.epic,
   },
   legendary: {
     rarity: "legendary",
-    price: 500,
+    price: 10240,
     pets: alienPetSpecies.legendary,
   },
   mythic: {
     rarity: "mythic",
-    price: 1000,
+    price: 40960,
     pets: alienPetSpecies.mythic,
   },
   astral: {
     rarity: "astral",
-    price: 2500,
+    price: 163840,
     pets: alienPetSpecies.astral,
   },
 };

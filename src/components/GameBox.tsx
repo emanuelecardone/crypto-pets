@@ -7,6 +7,7 @@ import { cells } from "../data/cells";
 import { useNavigate } from "react-router-dom";
 import GamePad from "./GamePad";
 import { interactiveTutorial } from "../data/interactiveTutorial";
+import { formatNumber } from "../utilities/formatNumber";
 
 const GameBox = () => {
   const navigate = useNavigate();
@@ -151,7 +152,7 @@ const GameBox = () => {
           ...prev,
           {
             id: textId,
-            text: `+${goldValue.toFixed(0)} $`,
+            text: `+${formatNumber(goldValue, 0)} $`,
             top: clickTop,
             left: clickLeft,
           },

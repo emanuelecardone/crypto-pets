@@ -17,6 +17,8 @@ const GamePad = ({ onMove }: GamePadProps) => {
     height: "50%",
     boxSizing: "border-box",
     transition: "transform 0.1s ease",
+    border: "1px solid rgba(148, 163, 184, 0.28)",
+    boxShadow: "0 8px 18px rgba(15, 23, 42, 0.16)",
     "&:active": {
       transform: "scale(0.85)",
     },

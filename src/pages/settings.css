@@ -5,8 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 150px 40px;
-  width: 100%;
+  padding: 132px 40px 48px;
 }
 .settings-container {
   width: 100%;
@@ -15,4 +14,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+@media (max-width: 900px) {
+  .settings {
+    height: 100dvh;
+    padding: 112px 10px calc(24px + env(safe-area-inset-bottom));
+  }
+  .settings-container {
+    height: calc(100dvh - 144px);
+  }
 }

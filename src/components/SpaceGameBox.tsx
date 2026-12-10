@@ -6,6 +6,7 @@ import { spaceCells } from "../data/spaceCells";
 import { useEffect, useState, useCallback } from "react";
 import SpaceBoxCell from "./SpaceBoxCell";
 import GamePad from "./GamePad";
+import { formatNumber } from "../utilities/formatNumber";
 
 const SpaceGameBox = () => {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ const SpaceGameBox = () => {
       : "50%";
 
     setFloatingText({
-      text: `+${earnedGem.toFixed(0)} 💎`,
+      text: `+${formatNumber(earnedGem, 0)} 💎`,
       top: clickTop,
       left: clickLeft,
       visible: true,

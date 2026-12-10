@@ -54,28 +54,28 @@ const BoxCell = ({
   const backgroundColor =
     cellIndex == shop ||
     (cellsIndex.includes(cellIndex) && cellsIndex.indexOf(cellIndex) == 0)
-      ? "blue"
+      ? "#2563eb"
       : cellIndex == hatchery ||
           (cellsIndex.includes(cellIndex) && cellsIndex.indexOf(cellIndex) == 5)
-        ? "gold"
+        ? "#d97706"
         : cellIndex === album ||
             (cellsIndex.includes(cellIndex) &&
               cellsIndex.indexOf(cellIndex) == 2)
-          ? "brown"
+          ? "#a16207"
           : cellIndex === zoo ||
               (cellsIndex.includes(cellIndex) &&
                 cellsIndex.indexOf(cellIndex) == 3)
-            ? "green"
+            ? "#16a34a"
             : cellIndex === lab ||
                 (cellsIndex.includes(cellIndex) &&
                   cellsIndex.indexOf(cellIndex) == 1)
-              ? "white"
+              ? "#e2e8f0"
               : cellIndex === spaceCenter ||
                   (cellsIndex.includes(cellIndex) &&
                     cellsIndex.indexOf(cellIndex) == 4)
-                ? "aqua"
+                ? "#0891b2"
                 : route.includes(cellIndex)
-                  ? "gray"
+                  ? "#94a3b8"
                   : "transparent";
 
   const legendContent =

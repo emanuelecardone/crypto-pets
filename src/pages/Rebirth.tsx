@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import { shop } from "../data/shop";
 import { userPets } from "../data/userPets";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../utilities/formatNumber";
 
 const Rebirth = () => {
   const {
@@ -106,7 +107,7 @@ const Rebirth = () => {
         >
           {currentRebirth < products.length ? (
             <Typography variant="h5" sx={{ textAlign: "center" }}>
-              {t("rebirth.price")}: {products[currentRebirth]}{" "}
+              {t("rebirth.price")}: {formatNumber(products[currentRebirth])}{" "}
               {t("home.userInfo.gems")}
             </Typography>
           ) : (

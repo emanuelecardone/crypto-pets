@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import "./userinfo.css";
 import { useApp } from "../context/AppContext";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../utilities/formatNumber";
 
 const UserInfo = () => {
   const {
@@ -23,7 +24,11 @@ const UserInfo = () => {
   return (
     <Box
       className="userinfo"
-      sx={{ backgroundColor: "background.paper", p: 0, overflowY: "auto" }}
+      sx={{
+        backgroundColor: "background.paper",
+        p: { xs: 1, md: 2 },
+        overflowY: "auto",
+      }}
     >
       <Typography
         variant="h3"
@@ -48,16 +53,16 @@ const UserInfo = () => {
                 : "transparent",
           }}
         >
-          {t("home.userInfo.cash")}: {userWallet.toFixed(2)} $
+          {t("home.userInfo.cash")}: {formatNumber(userWallet)} $
         </Typography>
         <Typography variant="h4">
-          {t("home.userInfo.gems")}: {userGems.toFixed(2)}
+          {t("home.userInfo.gems")}: {formatNumber(userGems)}
         </Typography>
         <Typography variant="h4">
-          {t("home.userInfo.cashEarnings")}: {userEarnings.toFixed(2)} $/s
+          {t("home.userInfo.cashEarnings")}: {formatNumber(userEarnings)} $/s
         </Typography>
         <Typography variant="h4">
-          {t("home.userInfo.gemsEarnings")}: {userGemsEarnings.toFixed(2)} $/s
+          {t("home.userInfo.gemsEarnings")}: {formatNumber(userGemsEarnings)} $/s
         </Typography>
         <Typography variant="h4">
           {t("home.userInfo.cashBonus")}: +{extraGold.currentBonus}%

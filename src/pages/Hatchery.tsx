@@ -19,6 +19,7 @@ import Header from "../components/Header";
 import PetHatched from "../components/PetHatched";
 import { useTranslation } from "react-i18next";
 import { petSpecies } from "../data/pets";
+import { formatNumber } from "../utilities/formatNumber";
 const BASE_RARITY_ODDS: Record<string, number> = {
   common: 40,
   uncommon: 25,
@@ -185,23 +186,23 @@ const Hatchery = () => {
                   width: { xs: "calc(100% - 20px)", md: "calc(25% - 20px)" },
                   height: "45%",
                   textTransform: "capitalize",
-                  border: "2px solid cyan",
+                  border: "1px solid rgba(255,255,255,0.42)",
                   color: eggInfo[0] === "common" ? "black" : "white",
                   p: 0,
-                  backgroundColor:
+                  background:
                     eggInfo[0] === "common"
-                      ? "white"
+                      ? "linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%)"
                       : eggInfo[0] === "uncommon"
-                        ? "green"
+                        ? "linear-gradient(145deg, #22c55e 0%, #15803d 100%)"
                         : eggInfo[0] === "rare"
-                          ? "blue"
+                          ? "linear-gradient(145deg, #60a5fa 0%, #1d4ed8 100%)"
                           : eggInfo[0] === "epic"
-                            ? "purple"
+                            ? "linear-gradient(145deg, #a78bfa 0%, #6d28d9 100%)"
                             : eggInfo[0] === "legendary"
-                              ? "gold"
+                              ? "linear-gradient(145deg, #fbbf24 0%, #d97706 100%)"
                               : eggInfo[0] === "mythic"
-                                ? "red"
-                                : "darkblue",
+                                ? "linear-gradient(145deg, #f472b6 0%, #be185d 100%)"
+                                : "linear-gradient(145deg, #67e8f9 0%, #2563eb 55%, #312e81 100%)",
                   zIndex:
                     !interactiveTutorialFinished &&
                     currentInteractiveTutorial == 1 &&
@@ -281,11 +282,11 @@ const Hatchery = () => {
                       alignItems: "center",
                       backgroundColor: "background.paper",
                       borderRadius: "5px",
-                      color: "black",
+                      color: "text.primary",
                     }}
                   >
                     <Typography variant="h6" sx={{ color: "primary.main" }}>
-                      {t("hatchery.price")}: {eggInfo[1].price}{" "}
+                      {t("hatchery.price")}: {formatNumber(eggInfo[1].price)}{" "}
                       {isSpace ? t("home.userInfo.gems") : "$"}
                     </Typography>
                     <Button
@@ -352,8 +353,11 @@ const Hatchery = () => {
           transform: { xs: "auto", md: "translateY(50%)" },
           width: { xs: "calc(100% - 30px)", md: "25%" },
           zIndex: 120000,
-          backgroundColor: "white",
-          color: "black",
+          backgroundColor: "background.paper",
+          color: "text.primary",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.38)",
           display:
             !interactiveTutorialFinished && currentInteractiveTutorial == 1
               ? "block"

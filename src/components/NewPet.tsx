@@ -15,6 +15,7 @@ import { Pet } from "../types/pets";
 import { relative } from "path";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../utilities/formatNumber";
 
 type Props = {
   pet: Pet | null;
@@ -38,22 +39,22 @@ const NewPet = ({
     <Card
       className="album-card"
       sx={{
-        backgroundColor:
+        background:
           pet.rarity == "common"
-            ? "white"
+            ? "linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%)"
             : pet.rarity == "uncommon"
-              ? "green"
+              ? "linear-gradient(145deg, #22c55e 0%, #15803d 100%)"
               : pet.rarity == "rare"
-                ? "blue"
+                ? "linear-gradient(145deg, #60a5fa 0%, #1d4ed8 100%)"
                 : pet.rarity == "epic"
-                  ? "purple"
+                  ? "linear-gradient(145deg, #a78bfa 0%, #6d28d9 100%)"
                   : pet.rarity == "legendary"
-                    ? "gold"
+                    ? "linear-gradient(145deg, #fbbf24 0%, #d97706 100%)"
                     : pet.rarity == "mythic"
-                      ? "red"
-                      : "darkblue",
-        border: "2px solid cyan",
-        color: pet.rarity == "common" ? "black" : "white",
+                      ? "linear-gradient(145deg, #f472b6 0%, #be185d 100%)"
+                      : "linear-gradient(145deg, #67e8f9 0%, #2563eb 55%, #312e81 100%)",
+        border: "1px solid rgba(255,255,255,0.42)",
+        color: pet.rarity == "common" ? "#172033" : "#ffffff",
         cursor: "pointer",
         position: "relative",
         ...sx,
@@ -98,7 +99,7 @@ const NewPet = ({
           {isMobile ? null : (
             <ListItem sx={{ ...listItemsSx }}>
               <Typography variant="h5">
-                {t("pets.value")}: {pet.baseValue}
+                {t("pets.value")}: {formatNumber(pet.baseValue)}
               </Typography>
             </ListItem>
           )}
@@ -106,9 +107,12 @@ const NewPet = ({
             <Typography variant="h5">
               {isZoo
                 ? (isMobile ? "" : t("pets.currentEarnings") + ": ") +
-                  (pet.mutation
-                    ? pet.earnings + pet.earnings * pet.mutation.bonusMultiplier
-                    : pet.earnings) +
+                  formatNumber(
+                    pet.mutation
+                      ? pet.earnings +
+                        pet.earnings * pet.mutation.bonusMultiplier
+                      : pet.earnings,
+                  ) +
                   "/s"
                 : (isMobile ? "" : t("pets.baseEarnings") + ": ") +
                   pet.earnings +

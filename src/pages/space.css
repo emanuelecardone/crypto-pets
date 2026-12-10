@@ -7,3 +7,9 @@
   padding: 40px;
   position: relative;
 }
+
+@media (max-width: 900px) {
+  .space {
+    padding: 76px 10px calc(82px + env(safe-area-inset-bottom));
+  }
+}

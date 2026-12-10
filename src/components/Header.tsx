@@ -10,6 +10,7 @@ import { useApp } from "../context/AppContext";
 import ThemeToggle from "./ThemeToggle";
 import { useTranslation } from "react-i18next";
 import { interactiveTutorial } from "../data/interactiveTutorial";
+import { formatNumber } from "../utilities/formatNumber";
 
 type Props = {
   interactiveTutorialStep?: number;
@@ -37,7 +38,7 @@ const Header = ({ interactiveTutorialStep = 0 }: Props) => {
     <Box
       sx={{
         width: "100%",
-        height: "100px",
+        height: { xs: "76px", md: "100px" },
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
@@ -46,6 +47,10 @@ const Header = ({ interactiveTutorialStep = 0 }: Props) => {
         left: 0,
         px: { xs: "5px", md: "40px" },
         backgroundColor: "background.secondary",
+        borderBottom: "1px solid",
+        borderColor: "divider",
+        backdropFilter: "blur(18px)",
+        boxSizing: "border-box",
         zIndex:
           !interactiveTutorialFinished &&
           ((currentInteractiveTutorial == 1 && interactiveTutorialStep == 4) ||
@@ -89,10 +94,10 @@ const Header = ({ interactiveTutorialStep = 0 }: Props) => {
           }}
         >
           {isMobile ? "" : t("home.userInfo.cash") + ": "}{" "}
-          {userWallet.toFixed(2)}$
+          {formatNumber(userWallet)} $
         </Typography>
         <Typography variant="h5">
-          {isMobile ? "" : t("home.userInfo.gems") + ": "} {userGems.toFixed(2)}
+          {isMobile ? "" : t("home.userInfo.gems") + ": "}           {formatNumber(userGems)}
           {isMobile ? t("home.userInfo.gems") : ""}
         </Typography>
       </Box>

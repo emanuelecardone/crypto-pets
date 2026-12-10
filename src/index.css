@@ -6,10 +6,50 @@
 
 body {
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    "Inter", "Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.MuiCard-root,
+.MuiPaper-root {
+  border-radius: 18px !important;
+}
+
+.MuiButton-root {
+  border-radius: 10px !important;
+  letter-spacing: 0.01em;
+  box-shadow: none !important;
+}
+
+.MuiButton-contained {
+  box-shadow: 0 8px 20px rgba(20, 42, 74, 0.16) !important;
+}
+
+.MuiButton-contained:hover {
+  box-shadow: 0 10px 24px rgba(20, 42, 74, 0.22) !important;
+}
+
+.MuiSwitch-root {
+  margin-inline: 2px;
+}
+
+.MuiSwitch-track {
+  opacity: 0.5 !important;
+}
+
+.MuiTypography-root {
+  text-wrap: pretty;
 }
 
 code {

@@ -5,8 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 150px 40px;
-  width: 100%;
+  padding: 132px 40px 48px;
 }
 .space-center-container {
   width: 100%;
@@ -17,4 +16,32 @@
   align-items: stretch;
   text-align: center;
   gap: 50px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+}
+
+.telemetry-box {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+@media (max-width: 900px) {
+  .space-center {
+    height: 100dvh;
+    padding: 112px 10px calc(24px + env(safe-area-inset-bottom));
+  }
+  .space-center-container {
+    height: calc(100dvh - 144px);
+    gap: 12px;
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .telemetry-box {
+    border-radius: 12px;
+    padding: 10px;
+  }
 }

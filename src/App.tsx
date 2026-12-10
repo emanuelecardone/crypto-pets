@@ -15,7 +15,6 @@ import {
   createTheme,
   ThemeProvider,
   CssBaseline,
-  Box,
   useTheme,
   useMediaQuery,
 } from "@mui/material";
@@ -43,45 +42,70 @@ export default function App() {
     palette: {
       mode: darkMode ? "dark" : "light",
       primary: {
-        main: isSpace ? "#00e5ff" : "#0d47a1",
-        contrastText: "#ffffff",
+        main: isSpace
+          ? darkMode
+            ? "#67e8f9"
+            : "#087e9b"
+          : darkMode
+            ? "#7dd3fc"
+            : "#2563a7",
+        contrastText: isSpace && !darkMode ? "#ffffff" : "#07111f",
       },
       secondary: {
-        main: isSpace ? "#ff00f5" : "#1976d2",
+        main: isSpace
+          ? darkMode
+            ? "#a78bfa"
+            : "#7c3aed"
+          : darkMode
+            ? "#93c5fd"
+            : "#2f7ec1",
         contrastText: "#ffffff",
       },
       background: {
         default: isSpace
           ? darkMode
-            ? "#040814"
-            : "#78C9D6"
+            ? "#060914"
+            : "#edf4fb"
           : darkMode
-            ? "#211510"
-            : "#a8e6cf",
+            ? "#10151a"
+            : "#f3f7f5",
 
         paper: isSpace
           ? darkMode
-            ? "#101428"
-            : "#B68BC7"
+            ? "#0c1224"
+            : "#dfeaf6"
           : darkMode
-            ? "#2E1F1A"
-            : "#c8f2d5",
+            ? "#171f26"
+            : "#ffffff",
 
         secondary: isSpace
           ? darkMode
-            ? "#182040"
-            : "#D873A2"
+            ? "#11182d"
+            : "#d3e1f3"
           : darkMode
-            ? "#42322C"
-            : "#aed8f2",
+            ? "#1d2932"
+            : "#e8eef3",
       },
       text: {
-        primary: darkMode ? "#ffffff" : "#1b2a22",
-        secondary: isSpace ? "#00e5ff" : darkMode ? "#a9dfbf" : "#2c3e35",
+        primary: isSpace
+          ? darkMode
+            ? "#eefaff"
+            : "#102b44"
+          : darkMode
+            ? "#edf7f2"
+            : "#1c2b23",
+        secondary: isSpace
+          ? darkMode
+            ? "#9fb7c9"
+            : "#52718a"
+          : darkMode
+            ? "#a7b8af"
+            : "#5d7166",
       },
     },
     typography: {
-      fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+      fontFamily:
+        '"Inter", "Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif',
 
       h1: {
         fontSize: "3rem",
@@ -151,12 +175,31 @@ export default function App() {
         styleOverrides: {
           root: {
             transition: "all 0.2s ease-in-out",
+            textTransform: "none",
+            borderRadius: "10px",
+            minHeight: "38px",
             "&:hover": {
               transform: "scale(1.05)",
             },
             "&:active": {
               transform: "scale(0.97)",
             },
+          },
+        },
+      },
+      MuiCard: {
+        styleOverrides: {
+          root: {
+            borderRadius: "18px",
+            boxShadow: "0 16px 38px rgba(15, 23, 42, 0.12)",
+            overflow: "hidden",
+          },
+        },
+      },
+      MuiPaper: {
+        styleOverrides: {
+          root: {
+            backgroundImage: "none",
           },
         },
       },

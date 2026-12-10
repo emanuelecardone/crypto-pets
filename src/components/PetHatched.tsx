@@ -11,6 +11,7 @@ import NewPet from "./NewPet";
 import { useApp } from "../context/AppContext";
 import { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../utilities/formatNumber";
 
 type Props = {
   pet: Pet;
@@ -90,12 +91,12 @@ const PetHatched = ({
     <Box
       sx={{
         width: "100%",
-        height: "calc(100% - 100px)",
+        height: { xs: "calc(100% - 76px)", md: "calc(100% - 100px)" },
         display: display,
         justifyContent: "center",
         alignItems: "center",
         position: "fixed",
-        top: "100px",
+        top: { xs: "76px", md: "100px" },
         left: 0,
         zIndex:
           !interactiveTutorialFinished &&
@@ -109,8 +110,8 @@ const PetHatched = ({
       <Grow in={display === "flex"} timeout={500}>
         <Box
           sx={{
-            width: "50%",
-            height: "55%",
+            width: { xs: "92%", md: "50%" },
+            height: { xs: "72%", md: "55%" },
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -127,7 +128,7 @@ const PetHatched = ({
           <Typography
             variant="h3"
             sx={{
-              color: isSpace ? "white" : "black",
+              color: "text.primary",
               backgroundColor:
                 !interactiveTutorialFinished &&
                 currentInteractiveTutorial == 1 &&
@@ -167,7 +168,7 @@ const PetHatched = ({
           />
           {alreadyOwned ? (
             <Typography variant="h4" sx={{ color: "red", fontWeight: "bold" }}>
-              {t("pets.petSoldFor")} {pet.baseValue}{" "}
+              {t("pets.petSoldFor")} {formatNumber(pet.baseValue)}{" "}
               {isSpace ? t("home.userInfo.gems") : "$"}!
             </Typography>
           ) : (

@@ -27,7 +27,7 @@ const Settings = () => {
       <Box className="settings-container">
         <Box
           sx={{
-            width: "40%",
+            width: { xs: "100%", md: "40%" },
             height: "40%",
             borderRadius: "10px",
             display: "flex",

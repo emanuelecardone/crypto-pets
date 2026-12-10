@@ -77,23 +77,23 @@ const SpaceBoxCell = ({
   const backgroundColor =
     cellIndex == hatchery ||
     (cellsIndex.includes(cellIndex) && cellsIndex.indexOf(cellIndex) == 0)
-      ? "gold"
+      ? "#d97706"
       : route.includes(cellIndex)
-        ? "gray"
+        ? "#64748b"
         : cave.includes(cellIndex) ||
             (cellsIndex.includes(cellIndex) &&
               cellsIndex.indexOf(cellIndex) == 1)
-          ? "darkslategray"
+          ? "#334155"
           : exitCave.includes(cellIndex) ||
               enterCave.includes(cellIndex) ||
               (cellsIndex.includes(cellIndex) &&
                 cellsIndex.indexOf(cellIndex) == 2)
-            ? "lime"
+            ? "#22c55e"
             : cellIndex == rebirth ||
                 (cellsIndex.includes(cellIndex) &&
                   cellsIndex.indexOf(cellIndex) == 3)
-              ? "fuchsia"
-              : "transparent";
+              ? "#c026d3"
+              : "rgba(30,41,59,0.18)";
 
   const legendContent =
     textsIndex.includes(cellIndex) && textsIndex.indexOf(cellIndex) == 0
@@ -137,11 +137,12 @@ const SpaceBoxCell = ({
               right: { xs: "10px", md: 0 },
               width: { xs: "200px", md: "350%" },
               height: { xs: "100px", md: "250%" },
-              backgroundColor: "white",
-              border: "2px solid black",
+              backgroundColor: "background.paper",
+              border: "1px solid",
+              borderColor: "divider",
               p: 1,
               zIndex: 50000,
-              borderRadius: "5px",
+              borderRadius: "12px",
               overflowY: "hidden",
             }}
           >
@@ -159,11 +160,12 @@ const SpaceBoxCell = ({
               right: { xs: "10px", md: 0 },
               width: { xs: "200px", md: "350%" },
               height: { xs: "60px", md: "250%" },
-              backgroundColor: "white",
-              border: "2px solid black",
+              backgroundColor: "background.paper",
+              border: "1px solid",
+              borderColor: "divider",
               p: 1,
               zIndex: 50000,
-              borderRadius: "5px",
+              borderRadius: "12px",
               overflowY: "hidden",
             }}
           >
