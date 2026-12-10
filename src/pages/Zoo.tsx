@@ -53,6 +53,7 @@ const Zoo = () => {
       </Typography>
 
       <Box
+        className="species-switch"
         sx={{
           display: "flex",
           alignItems: "center",

@@ -61,6 +61,7 @@ const Album = () => {
     >
       <Header interactiveTutorialStep={interactiveTutorialStep} />
       <Box
+        className="album-title"
         sx={{
           width: "100%",
           height: "20%",
@@ -75,6 +76,7 @@ const Album = () => {
       </Box>
 
       <Box
+        className="species-switch"
         sx={{
           display: "flex",
           alignItems: "center",

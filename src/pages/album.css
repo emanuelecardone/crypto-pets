@@ -25,6 +25,16 @@
   width: calc(20% - 10px);
 }
 
+.album-title {
+  height: auto;
+  min-height: 48px;
+  margin-bottom: 24px;
+}
+
+.species-switch {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 900px) {
   .album {
     height: 100dvh;
